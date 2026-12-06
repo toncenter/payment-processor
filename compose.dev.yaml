@@ -1,0 +1,20 @@
+# Isolated PostgreSQL for integration tests; never used by deploy.sh.
+name: payment-processor-test
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: pp
+      POSTGRES_PASSWORD: pp
+      POSTGRES_DB: pp
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U pp -d pp"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  db:

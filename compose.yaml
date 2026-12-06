@@ -1,0 +1,83 @@
+# The project name owns the database volume: a different name starts with an empty database.
+name: ${PP_COMPOSE_PROJECT:-ton-payment-processor}
+
+x-logs: &logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  db:
+    image: ${PP_POSTGRES_IMAGE:-postgres:18-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pp
+      POSTGRES_DB: pp
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    volumes:
+      - database:/var/lib/postgresql
+      - type: bind
+        source: ${PP_SECRETS_DIR:-./secrets/production}/db_password
+        target: /run/secrets/db_password
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      database:
+        aliases: [ton-payment-processor-db]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U pp -d pp"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging: *logs
+
+  app:
+    image: ${PP_APP_IMAGE:-ton-payment-processor:local}
+    build:
+      context: .
+      args:
+        VERSION: ${PP_SOURCE_COMMIT:-dev}
+    user: "${PP_RUN_UID:-65532}:${PP_RUN_GID:-65532}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    stop_grace_period: 30s
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${PP_WEBHOOK_BIND_ADDRESS:-127.0.0.1}:${PP_WEBHOOK_PORT:-6603}:8080"
+      - "${PP_PRIVATE_BIND_ADDRESS:-127.0.0.1}:${PP_PRIVATE_PORT:-6604}:8081"
+    env_file: .env
+    environment:
+      PP_NETWORK: ${PP_NETWORK:?Set mainnet or testnet explicitly}
+      PP_PUBLIC_LISTEN: ":8080"
+      PP_PRIVATE_LISTEN: ":8081"
+      PP_SENDING_ENABLED: ${PP_SENDING_ENABLED:-false}
+    volumes:
+      - type: bind
+        source: ${PP_SECRETS_DIR:-./secrets/production}
+        target: /run/secrets
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      database:
+      consumers:
+        aliases: [ton-payment-processor]
+    logging: *logs
+
+networks:
+  database:
+    internal: true
+    driver_opts:
+      com.docker.network.driver.mtu: "${PP_DATABASE_NETWORK_MTU:-1500}"
+  consumers:
+    name: ${PP_CONSUMER_NETWORK:-ton-payment-processor-consumers}
+    external: ${PP_CONSUMER_NETWORK_EXTERNAL:-false}
+
+volumes:
+  database:

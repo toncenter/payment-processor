@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: make lint
+
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: pp
+          POSTGRES_PASSWORD: pp
+          POSTGRES_DB: pp
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U pp -d pp"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      PP_TEST_DATABASE_URL: postgres://pp:pp@127.0.0.1:5432/postgres?sslmode=disable
+      PP_TEST_REQUIRE_DB: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: Unit and integration tests with the race detector
+        run: CGO_ENABLED=1 go test -race -count=1 ./...
+      - name: Deployment failure-path checks
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+
+  image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the image
+        run: docker build --build-arg VERSION=${{ github.sha }} -t payment-processor:ci .
+      - name: The binary starts and reports its version
+        run: test "$(docker run --rm payment-processor:ci version)" = "${{ github.sha }}"

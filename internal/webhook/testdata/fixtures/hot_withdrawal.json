@@ -1,0 +1,680 @@
+{
+ "name": "hot_withdrawal",
+ "description": "five consecutive hot transactions: a transfer to an address that is not cold, three incoming sweeps, a withdrawal to cold.",
+ "hot": "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F",
+ "cold": "0:1B1C8EB99852A97C44E591950BCFA9F126D3B595092FCBBA2AEDDE687BC10D34",
+ "wallets": [
+  {
+   "address": "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F",
+   "role": "hot",
+   "chain_from_first": true
+  }
+ ],
+ "expect": {
+  "kinds": [
+   "anomaly",
+   "ignored",
+   "ignored",
+   "ignored",
+   "withdrawal"
+  ],
+  "payments": {},
+  "wallets": {
+   "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F": {
+    "last_lt": "115132839000001",
+    "deleted_lt": "0",
+    "verified_lt": "115132839000001",
+    "broken": false
+   }
+  }
+ },
+ "synthetic": false,
+ "source": "mainnet, toncenter v3 GET /api/v3/transactions?hash=, fetched 2026-11-10",
+ "batch": {
+  "type": "events.batch",
+  "timestamp": "2026-11-10T12:00:00Z",
+  "data": {
+   "subscription_id": "0192f0c4-7d3e-7c4b-9a51-6f2d8e1b4a10",
+   "network": "mainnet",
+   "stream": "transactions",
+   "config_version": 1,
+   "from_cursor": "fixture-hot_withdrawal-from",
+   "cursor": "fixture-hot_withdrawal-to",
+   "range": {
+    "from_mc_seqno": 103964803,
+    "to_mc_seqno": 103969378,
+    "partial": false
+   },
+   "head_mc_seqno": 103969378,
+   "events": [
+    {
+     "id": "tx:mainnet:VFOyeUtpDFbCylzAtwzlkSAjxy1NysaO1nQ1gHF1Mkk=",
+     "type": "transaction",
+     "mc_seqno": 103964803,
+     "matched_addresses": [
+      "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F"
+     ],
+     "transaction": {
+      "account": "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F",
+      "hash": "VFOyeUtpDFbCylzAtwzlkSAjxy1NysaO1nQ1gHF1Mkk=",
+      "lt": "115128028000003",
+      "now": 1794066988,
+      "mc_block_seqno": 103964803,
+      "trace_id": "VFOyeUtpDFbCylzAtwzlkSAjxy1NysaO1nQ1gHF1Mkk=",
+      "prev_trans_hash": "+A0887jdACqAmIuBiIruh18SihKR1kw5IsqMpBpYbFk=",
+      "prev_trans_lt": "115127771000019",
+      "orig_status": "active",
+      "end_status": "active",
+      "total_fees": "638826",
+      "total_fees_extra_currencies": {},
+      "description": {
+       "type": "ord",
+       "aborted": false,
+       "destroyed": false,
+       "credit_first": true,
+       "storage_ph": {
+        "storage_fees_collected": "3",
+        "status_change": "unchanged"
+       },
+       "compute_ph": {
+        "skipped": false,
+        "success": true,
+        "msg_state_used": false,
+        "account_activated": false,
+        "gas_fees": "500868",
+        "gas_used": "7513",
+        "gas_limit": "0",
+        "gas_credit": "10000",
+        "mode": 0,
+        "exit_code": 0,
+        "vm_steps": 139,
+        "vm_init_state_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "vm_final_state_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+       },
+       "action": {
+        "success": true,
+        "valid": true,
+        "no_funds": false,
+        "status_change": "unchanged",
+        "total_fwd_fees": "66667",
+        "total_action_fees": "22221",
+        "result_code": 0,
+        "tot_actions": 1,
+        "spec_actions": 0,
+        "skipped_actions": 0,
+        "msgs_created": 1,
+        "action_list_hash": "HaHER4H41lnYQnU07TMh8kKklROhAYZMKtiBafrtEXo=",
+        "tot_msg_size": {
+         "cells": "1",
+         "bits": "801"
+        }
+       }
+      },
+      "block_ref": {
+       "workchain": 0,
+       "shard": "8000000000000000",
+       "seqno": 108756150
+      },
+      "in_msg": {
+       "hash": "kW0YaDiPLIg7SH9gb6y3dlBnyTJgh7jhuU/DDLfwBas=",
+       "source": null,
+       "destination": "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F",
+       "value": null,
+       "value_extra_currencies": null,
+       "fwd_fee": null,
+       "ihr_fee": null,
+       "extra_flags": null,
+       "created_lt": null,
+       "created_at": null,
+       "opcode": "0x824266d0",
+       "decoded_opcode": null,
+       "ihr_disabled": null,
+       "bounce": null,
+       "bounced": null,
+       "import_fee": "0",
+       "message_content": {
+        "hash": "OI7Gf6ATSM5jvTUgXK+gOOWrDlE8172v4WjSFo5pXLI=",
+        "body": "te6cckEBAwEAmAABmYJCZtCwFhHiYGHxqT+MxdEs6Ayw15EPuRwx2jzl41iJYhbE09yxWbq9Tt3PJJbOD0hb7TjtYtJC/3yDX0pC2AQpqaMXau9KXVkfbq3AAQEE0AMCAIJCAFBSwN0YdvnFWi3Qngyk3b3OpruHb1O/T8LOWeJiec8BIdzWUAAAAAAAAAAAAAAAAAAAAAAAAGZpZ2h0Y2x1YjXgoho=",
+        "decoded": null
+       },
+       "init_state": null,
+       "hash_norm": "+HMdrIDZd76sKSNz5nG2XSi4zSUwZM5JEvnABrIzheg="
+      },
+      "out_msgs": [
+       {
+        "hash": "oBITXsgjzI2XbDsTvWfT3X/+zzlC9FsTFVMJdCKCZlM=",
+        "source": "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F",
+        "destination": "0:A0A581BA30EDF38AB45BA13C1949BB7B9D4D770EDEA77E9F859CB3C4C4F39E02",
+        "value": "1000000000",
+        "value_extra_currencies": {},
+        "fwd_fee": "44446",
+        "ihr_fee": "0",
+        "extra_flags": "0",
+        "created_lt": "115128028000004",
+        "created_at": "1794066988",
+        "opcode": "0x00000000",
+        "decoded_opcode": null,
+        "ihr_disabled": true,
+        "bounce": false,
+        "bounced": false,
+        "import_fee": null,
+        "message_content": {
+         "hash": "2byHMEEJEZQCNOZhyM8zUtaj8muwiJhsA01E975WVz8=",
+         "body": "te6cckEBAQEADwAAGgAAAABmaWdodGNsdWKLhhcJ",
+         "decoded": null
+        },
+        "init_state": null
+       }
+      ],
+      "account_state_before": {
+       "hash": "Y2QFpGKh133s8gQP5DoXJjVjwHN2jl+CszIcI3ZBNOM=",
+       "balance": "17352154439572",
+       "extra_currencies": {},
+       "account_status": "active",
+       "frozen_hash": null,
+       "data_hash": "4o5J71p2JOnGPm23rkNBQVf0H/XUmMxYYHhoksNvxCw=",
+       "code_hash": "ID3U81ittJmTEpqpJcrDmRa2ig5PeNJujywraer6Vnk="
+      },
+      "account_state_after": {
+       "hash": "SKLDvZvDbyz2ND3/M6xwuCCJLllptE5OucYXqK+YhM4=",
+       "balance": "17351153756300",
+       "extra_currencies": {},
+       "account_status": "active",
+       "frozen_hash": null,
+       "data_hash": "Qtz1M2wnCb+LN4YfkZQpJte2JNqcqh4ZaetYdRDpf00=",
+       "code_hash": "ID3U81ittJmTEpqpJcrDmRa2ig5PeNJujywraer6Vnk="
+      },
+      "emulated": false,
+      "finality": "finalized"
+     }
+    },
+    {
+     "id": "tx:mainnet:HnrxYCN5tJWtPn1/hHUWb62xSBu9iR4WlR4e92RTcoY=",
+     "type": "transaction",
+     "mc_seqno": 103965152,
+     "matched_addresses": [
+      "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F"
+     ],
+     "transaction": {
+      "account": "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F",
+      "hash": "HnrxYCN5tJWtPn1/hHUWb62xSBu9iR4WlR4e92RTcoY=",
+      "lt": "115128391000005",
+      "now": 1794067133,
+      "mc_block_seqno": 103965152,
+      "trace_id": "RPdCcgVWikDuW5bM/hGtn1rDAhyZGVCRRE1VeM7WF6E=",
+      "prev_trans_hash": "VFOyeUtpDFbCylzAtwzlkSAjxy1NysaO1nQ1gHF1Mkk=",
+      "prev_trans_lt": "115128028000003",
+      "orig_status": "active",
+      "end_status": "active",
+      "total_fees": "27272",
+      "total_fees_extra_currencies": {},
+      "description": {
+       "type": "ord",
+       "aborted": false,
+       "destroyed": false,
+       "credit_first": true,
+       "storage_ph": {
+        "storage_fees_collected": "4",
+        "status_change": "unchanged"
+       },
+       "credit_ph": {
+        "credit": "1099519597"
+       },
+       "compute_ph": {
+        "skipped": false,
+        "success": true,
+        "msg_state_used": false,
+        "account_activated": false,
+        "gas_fees": "27268",
+        "gas_used": "409",
+        "gas_limit": "1000000",
+        "mode": 0,
+        "exit_code": 0,
+        "vm_steps": 5,
+        "vm_init_state_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "vm_final_state_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+       },
+       "action": {
+        "success": true,
+        "valid": true,
+        "no_funds": false,
+        "status_change": "unchanged",
+        "result_code": 0,
+        "tot_actions": 0,
+        "spec_actions": 0,
+        "skipped_actions": 0,
+        "msgs_created": 0,
+        "action_list_hash": "lqKW0iTyhcZ77pPDD4owkVfw2qNdxbh+QQt4YwoJz8c=",
+        "tot_msg_size": {
+         "cells": "0",
+         "bits": "0"
+        }
+       }
+      },
+      "block_ref": {
+       "workchain": 0,
+       "shard": "8000000000000000",
+       "seqno": 108756512
+      },
+      "in_msg": {
+       "hash": "8KIVN5pBGF7ODxO7ACvjvp/7DYRpFL66u60H20Y03js=",
+       "source": "0:8677CC54AD0D0942666D6EB9C762E611FB7B2197CEB0F08258683EEEC382D867",
+       "destination": "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F",
+       "value": "1099519597",
+       "value_extra_currencies": {},
+       "fwd_fee": "44446",
+       "ihr_fee": "0",
+       "extra_flags": "0",
+       "created_lt": "115128391000004",
+       "created_at": "1794067133",
+       "opcode": "0x00000000",
+       "decoded_opcode": null,
+       "ihr_disabled": true,
+       "bounce": false,
+       "bounced": false,
+       "import_fee": null,
+       "message_content": {
+        "hash": "4dSW5/Z5byfdYq3YR6bBUeMzIDt7FXUsP97BgLLQqyg=",
+        "body": "te6cckEBAQEAKgAAUAAAAABhN2JjODA1Mi02MzRiLTQ5MjMtOGNkYi1iNmE2ZjQwZWI3NjMKnqIP",
+        "decoded": null
+       },
+       "init_state": null
+      },
+      "out_msgs": [],
+      "account_state_before": {
+       "hash": "SKLDvZvDbyz2ND3/M6xwuCCJLllptE5OucYXqK+YhM4=",
+       "balance": "17351153756300",
+       "extra_currencies": {},
+       "account_status": "active",
+       "frozen_hash": null,
+       "data_hash": "Qtz1M2wnCb+LN4YfkZQpJte2JNqcqh4ZaetYdRDpf00=",
+       "code_hash": "ID3U81ittJmTEpqpJcrDmRa2ig5PeNJujywraer6Vnk="
+      },
+      "account_state_after": {
+       "hash": "zNbNK3hZvTmr2hXkv82N3d2jNQBnzQzwWmmWitgkHLs=",
+       "balance": "17352253248625",
+       "extra_currencies": {},
+       "account_status": "active",
+       "frozen_hash": null,
+       "data_hash": "Qtz1M2wnCb+LN4YfkZQpJte2JNqcqh4ZaetYdRDpf00=",
+       "code_hash": "ID3U81ittJmTEpqpJcrDmRa2ig5PeNJujywraer6Vnk="
+      },
+      "emulated": false,
+      "finality": "finalized"
+     }
+    },
+    {
+     "id": "tx:mainnet:FOjYGhCpfV6ypoD2K0kQdoi1xb+IN9rsNYdpPU7j+eU=",
+     "type": "transaction",
+     "mc_seqno": 103968699,
+     "matched_addresses": [
+      "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F"
+     ],
+     "transaction": {
+      "account": "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F",
+      "hash": "FOjYGhCpfV6ypoD2K0kQdoi1xb+IN9rsNYdpPU7j+eU=",
+      "lt": "115132119000034",
+      "now": 1794068623,
+      "mc_block_seqno": 103968699,
+      "trace_id": "8odRU5aW5Xvw3CeqVmF9swtJXXGyAl3ZoHXyUbdUIJo=",
+      "prev_trans_hash": "HnrxYCN5tJWtPn1/hHUWb62xSBu9iR4WlR4e92RTcoY=",
+      "prev_trans_lt": "115128391000005",
+      "orig_status": "active",
+      "end_status": "active",
+      "total_fees": "27305",
+      "total_fees_extra_currencies": {},
+      "description": {
+       "type": "ord",
+       "aborted": false,
+       "destroyed": false,
+       "credit_first": true,
+       "storage_ph": {
+        "storage_fees_collected": "37",
+        "status_change": "unchanged"
+       },
+       "credit_ph": {
+        "credit": "19999491596"
+       },
+       "compute_ph": {
+        "skipped": false,
+        "success": true,
+        "msg_state_used": false,
+        "account_activated": false,
+        "gas_fees": "27268",
+        "gas_used": "409",
+        "gas_limit": "1000000",
+        "mode": 0,
+        "exit_code": 0,
+        "vm_steps": 5,
+        "vm_init_state_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "vm_final_state_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+       },
+       "action": {
+        "success": true,
+        "valid": true,
+        "no_funds": false,
+        "status_change": "unchanged",
+        "result_code": 0,
+        "tot_actions": 0,
+        "spec_actions": 0,
+        "skipped_actions": 0,
+        "msgs_created": 0,
+        "action_list_hash": "lqKW0iTyhcZ77pPDD4owkVfw2qNdxbh+QQt4YwoJz8c=",
+        "tot_msg_size": {
+         "cells": "0",
+         "bits": "0"
+        }
+       }
+      },
+      "block_ref": {
+       "workchain": 0,
+       "shard": "8000000000000000",
+       "seqno": 108760222
+      },
+      "in_msg": {
+       "hash": "dTQ0FxdUvxw23ZLqXWyFX78vhO4ev7i/vBL2Phoqmh4=",
+       "source": "0:860CB526C3C96D91C719DECB215886798B2FBF45C1A1BD92FF342128AC459F56",
+       "destination": "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F",
+       "value": "19999491596",
+       "value_extra_currencies": {},
+       "fwd_fee": "63113",
+       "ihr_fee": "0",
+       "extra_flags": "0",
+       "created_lt": "115132119000033",
+       "created_at": "1794068623",
+       "opcode": "0x00000000",
+       "decoded_opcode": null,
+       "ihr_disabled": true,
+       "bounce": false,
+       "bounced": false,
+       "import_fee": null,
+       "message_content": {
+        "hash": "oeuSW8fFimUgBH1LP0WyP31Ty2zABfycRtWxPMGFCtI=",
+        "body": "te6cckEBAQEAKgAAUAAAAAAyY2EyMjA4NS1jNDQ0LTQ3NTctOGFiYy03ZGE5OGFiZjE0YzGsqQI4",
+        "decoded": null
+       },
+       "init_state": null
+      },
+      "out_msgs": [],
+      "account_state_before": {
+       "hash": "zNbNK3hZvTmr2hXkv82N3d2jNQBnzQzwWmmWitgkHLs=",
+       "balance": "17352253248625",
+       "extra_currencies": {},
+       "account_status": "active",
+       "frozen_hash": null,
+       "data_hash": "Qtz1M2wnCb+LN4YfkZQpJte2JNqcqh4ZaetYdRDpf00=",
+       "code_hash": "ID3U81ittJmTEpqpJcrDmRa2ig5PeNJujywraer6Vnk="
+      },
+      "account_state_after": {
+       "hash": "OZq/3IRXZ211g/pPlozydfg5lVrXFADiLrACfIO+8f0=",
+       "balance": "17372252712916",
+       "extra_currencies": {},
+       "account_status": "active",
+       "frozen_hash": null,
+       "data_hash": "Qtz1M2wnCb+LN4YfkZQpJte2JNqcqh4ZaetYdRDpf00=",
+       "code_hash": "ID3U81ittJmTEpqpJcrDmRa2ig5PeNJujywraer6Vnk="
+      },
+      "emulated": false,
+      "finality": "finalized"
+     }
+    },
+    {
+     "id": "tx:mainnet:CLidB3gyL0jcPw/7tzo1YlCFgAGnd9AyiHmcU03+90E=",
+     "type": "transaction",
+     "mc_seqno": 103968896,
+     "matched_addresses": [
+      "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F"
+     ],
+     "transaction": {
+      "account": "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F",
+      "hash": "CLidB3gyL0jcPw/7tzo1YlCFgAGnd9AyiHmcU03+90E=",
+      "lt": "115132326000008",
+      "now": 1794068706,
+      "mc_block_seqno": 103968896,
+      "trace_id": "VR93aDYKnqa7Flx9mGkgmj5SczRCbiSF9BPuPYTtqnQ=",
+      "prev_trans_hash": "FOjYGhCpfV6ypoD2K0kQdoi1xb+IN9rsNYdpPU7j+eU=",
+      "prev_trans_lt": "115132119000034",
+      "orig_status": "active",
+      "end_status": "active",
+      "total_fees": "27271",
+      "total_fees_extra_currencies": {},
+      "description": {
+       "type": "ord",
+       "aborted": false,
+       "destroyed": false,
+       "credit_first": true,
+       "storage_ph": {
+        "storage_fees_collected": "3",
+        "status_change": "unchanged"
+       },
+       "credit_ph": {
+        "credit": "1499519597"
+       },
+       "compute_ph": {
+        "skipped": false,
+        "success": true,
+        "msg_state_used": false,
+        "account_activated": false,
+        "gas_fees": "27268",
+        "gas_used": "409",
+        "gas_limit": "1000000",
+        "mode": 0,
+        "exit_code": 0,
+        "vm_steps": 5,
+        "vm_init_state_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "vm_final_state_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+       },
+       "action": {
+        "success": true,
+        "valid": true,
+        "no_funds": false,
+        "status_change": "unchanged",
+        "result_code": 0,
+        "tot_actions": 0,
+        "spec_actions": 0,
+        "skipped_actions": 0,
+        "msgs_created": 0,
+        "action_list_hash": "lqKW0iTyhcZ77pPDD4owkVfw2qNdxbh+QQt4YwoJz8c=",
+        "tot_msg_size": {
+         "cells": "0",
+         "bits": "0"
+        }
+       }
+      },
+      "block_ref": {
+       "workchain": 0,
+       "shard": "8000000000000000",
+       "seqno": 108760429
+      },
+      "in_msg": {
+       "hash": "8BCimjVIijcf4XbGCCn55Hsnf4FQkTu9TheibLMlVKw=",
+       "source": "0:86CB69E55EA190A99DD040AF9649AAEDEBEE534A899606D858D5BF4B1FA715F2",
+       "destination": "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F",
+       "value": "1499519597",
+       "value_extra_currencies": {},
+       "fwd_fee": "44446",
+       "ihr_fee": "0",
+       "extra_flags": "0",
+       "created_lt": "115132326000007",
+       "created_at": "1794068706",
+       "opcode": "0x00000000",
+       "decoded_opcode": null,
+       "ihr_disabled": true,
+       "bounce": false,
+       "bounced": false,
+       "import_fee": null,
+       "message_content": {
+        "hash": "hoEU3JNjHYQUJuWNQbdFkFCvEtZ4eUF+FLpI9fuMHdE=",
+        "body": "te6cckEBAQEAKgAAUAAAAABmNjUyMjQyYS0zMGZiLTQxNWUtYTNhOS1mZGRjYTgwN2E3OWQ5NzWZ",
+        "decoded": null
+       },
+       "init_state": null
+      },
+      "out_msgs": [],
+      "account_state_before": {
+       "hash": "OZq/3IRXZ211g/pPlozydfg5lVrXFADiLrACfIO+8f0=",
+       "balance": "17372252712916",
+       "extra_currencies": {},
+       "account_status": "active",
+       "frozen_hash": null,
+       "data_hash": "Qtz1M2wnCb+LN4YfkZQpJte2JNqcqh4ZaetYdRDpf00=",
+       "code_hash": "ID3U81ittJmTEpqpJcrDmRa2ig5PeNJujywraer6Vnk="
+      },
+      "account_state_after": {
+       "hash": "cr2ULPTZNUBL/Je6hmJY1DN6F7xB4gAeKPN/CNV0RkA=",
+       "balance": "17373752205242",
+       "extra_currencies": {},
+       "account_status": "active",
+       "frozen_hash": null,
+       "data_hash": "Qtz1M2wnCb+LN4YfkZQpJte2JNqcqh4ZaetYdRDpf00=",
+       "code_hash": "ID3U81ittJmTEpqpJcrDmRa2ig5PeNJujywraer6Vnk="
+      },
+      "emulated": false,
+      "finality": "finalized"
+     }
+    },
+    {
+     "id": "tx:mainnet:4Zz8NrCQVPl/Jl7riMoJBsvgfNCK2ylTCL4JBOFGX8g=",
+     "type": "transaction",
+     "mc_seqno": 103969378,
+     "matched_addresses": [
+      "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F"
+     ],
+     "transaction": {
+      "account": "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F",
+      "hash": "4Zz8NrCQVPl/Jl7riMoJBsvgfNCK2ylTCL4JBOFGX8g=",
+      "lt": "115132839000001",
+      "now": 1794068911,
+      "mc_block_seqno": 103969378,
+      "trace_id": "4Zz8NrCQVPl/Jl7riMoJBsvgfNCK2ylTCL4JBOFGX8g=",
+      "prev_trans_hash": "CLidB3gyL0jcPw/7tzo1YlCFgAGnd9AyiHmcU03+90E=",
+      "prev_trans_lt": "115132326000008",
+      "orig_status": "active",
+      "end_status": "active",
+      "total_fees": "639363",
+      "total_fees_extra_currencies": {},
+      "description": {
+       "type": "ord",
+       "aborted": false,
+       "destroyed": false,
+       "credit_first": true,
+       "storage_ph": {
+        "storage_fees_collected": "6",
+        "status_change": "unchanged"
+       },
+       "compute_ph": {
+        "skipped": false,
+        "success": true,
+        "msg_state_used": false,
+        "account_activated": false,
+        "gas_fees": "500868",
+        "gas_used": "7513",
+        "gas_limit": "0",
+        "gas_credit": "10000",
+        "mode": 0,
+        "exit_code": 0,
+        "vm_steps": 139,
+        "vm_init_state_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "vm_final_state_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+       },
+       "action": {
+        "success": true,
+        "valid": true,
+        "no_funds": false,
+        "status_change": "unchanged",
+        "total_fwd_fees": "66667",
+        "total_action_fees": "22221",
+        "result_code": 0,
+        "tot_actions": 1,
+        "spec_actions": 0,
+        "skipped_actions": 0,
+        "msgs_created": 1,
+        "action_list_hash": "m28lpHflufX6lB39+uJ0UBmQEQT6nSYyhn2cGVbihQM=",
+        "tot_msg_size": {
+         "cells": "1",
+         "bits": "809"
+        }
+       }
+      },
+      "block_ref": {
+       "workchain": 0,
+       "shard": "8000000000000000",
+       "seqno": 108760941
+      },
+      "in_msg": {
+       "hash": "1NJDjJnXVq5XnAmxMgBVOuuDS/AhFRb8NdmLEObnkM0=",
+       "source": null,
+       "destination": "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F",
+       "value": null,
+       "value_extra_currencies": null,
+       "fwd_fee": null,
+       "ihr_fee": null,
+       "extra_flags": null,
+       "created_lt": null,
+       "created_at": null,
+       "opcode": "0x88130915",
+       "decoded_opcode": null,
+       "ihr_disabled": null,
+       "bounce": null,
+       "bounced": null,
+       "import_fee": "0",
+       "message_content": {
+        "hash": "V5QjHx3KKZufs/EglcFMn3mqYNQfcWF1yeQt1CUOVSc=",
+        "body": "te6cckEBAwEAmQABmYgTCRWDS99I/zYZpwd3K7TEN96O3PJFEGt/yXXDnjMxwVKPHh17fn2BebOiUPd4Hg4kzVmbYQgGC2qeHpDgIgIpqaMXau9R4JonR+rAAQEE0AMCAIRCAA2OR1zMKVS+InLIyoXn1PiTadrKhJfl3RV27zQ94IaaKF0h26AAAAAAAAAAAAAAAAAAAAAAAABmaWdodGNsdWIxKPBO",
+        "decoded": null
+       },
+       "init_state": null,
+       "hash_norm": "zUaFFRJIB9oFf1guHiWZQMhJ8n+ejbnmPn9EJRLGChE="
+      },
+      "out_msgs": [
+       {
+        "hash": "uV3aq8h8qEdGw/uv6uUyOe+fzD7lp3H/NXnP7Ya6BsM=",
+        "source": "0:86FE15F5BBE0A296CFEFCA2B276FF687F8DD112EDD8FDEAFB19DA4A34777CB8F",
+        "destination": "0:1B1C8EB99852A97C44E591950BCFA9F126D3B595092FCBBA2AEDDE687BC10D34",
+        "value": "50000000000",
+        "value_extra_currencies": {},
+        "fwd_fee": "44446",
+        "ihr_fee": "0",
+        "extra_flags": "0",
+        "created_lt": "115132839000002",
+        "created_at": "1794068911",
+        "opcode": "0x00000000",
+        "decoded_opcode": null,
+        "ihr_disabled": true,
+        "bounce": false,
+        "bounced": false,
+        "import_fee": null,
+        "message_content": {
+         "hash": "2byHMEEJEZQCNOZhyM8zUtaj8muwiJhsA01E975WVz8=",
+         "body": "te6cckEBAQEADwAAGgAAAABmaWdodGNsdWKLhhcJ",
+         "decoded": null
+        },
+        "init_state": null
+       }
+      ],
+      "account_state_before": {
+       "hash": "cr2ULPTZNUBL/Je6hmJY1DN6F7xB4gAeKPN/CNV0RkA=",
+       "balance": "17373752205242",
+       "extra_currencies": {},
+       "account_status": "active",
+       "frozen_hash": null,
+       "data_hash": "Qtz1M2wnCb+LN4YfkZQpJte2JNqcqh4ZaetYdRDpf00=",
+       "code_hash": "ID3U81ittJmTEpqpJcrDmRa2ig5PeNJujywraer6Vnk="
+      },
+      "account_state_after": {
+       "hash": "pDRM5qRsPU3BmVrb8SeLhGsWFe0G1QdxZJdcnfiTXYI=",
+       "balance": "17323751521433",
+       "extra_currencies": {},
+       "account_status": "active",
+       "frozen_hash": null,
+       "data_hash": "riT58z9wbmuDg3aJlodh9FXKwq/cSUvxnA7Nc3PXhiA=",
+       "code_hash": "ID3U81ittJmTEpqpJcrDmRa2ig5PeNJujywraer6Vnk="
+      },
+      "emulated": false,
+      "finality": "finalized"
+     }
+    }
+   ]
+  }
+ }
+}

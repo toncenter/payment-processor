@@ -1,0 +1,274 @@
+{
+ "name": "deposit_failed_sweep_and_nofunds_bounce",
+ "description": "an external message without outgoing messages is a failed sweep attempt; a bounceable 1000 nanoTON transfer to a deleted deposit cannot pay for the bounce (bounce phase nofunds), the value stays on the account and is a payment.",
+ "hot": "0:E13BC9DB04D3F9947F2F414D0D0414402734AB67835834E2D49D0D2C9CC95803",
+ "cold": "0:83DFD552E63729B472FCBCC8C45EBCC6691702558B68EC7527E1BA403A0F31A8",
+ "wallets": [
+  {
+   "address": "0:CD8B215E23AF43159CBE835E02800BD1CAFDCED9632961AA7F34EBA583D85F56",
+   "role": "deposit",
+   "user_id": "user-1",
+   "subwallet_id": 1,
+   "chain_from_first": true
+  },
+  {
+   "address": "0:E13BC9DB04D3F9947F2F414D0D0414402734AB67835834E2D49D0D2C9CC95803",
+   "role": "hot"
+  }
+ ],
+ "expect": {
+  "kinds": [
+   "payment",
+   "sweep"
+  ],
+  "payments": {
+   "lykXi1KzOVb/J3QvcDlKs68HxcMi9hpCHIOFOksKkI8=": "1000"
+  },
+  "wallets": {
+   "0:CD8B215E23AF43159CBE835E02800BD1CAFDCED9632961AA7F34EBA583D85F56": {
+    "last_lt": "96950238000001",
+    "deleted_lt": "0",
+    "verified_lt": "90638598000021",
+    "broken": true
+   }
+  }
+ },
+ "synthetic": false,
+ "source": "mainnet, toncenter v3 GET /api/v3/transactions?hash=, fetched 2026-11-10",
+ "batch": {
+  "type": "events.batch",
+  "timestamp": "2026-11-10T12:00:00Z",
+  "data": {
+   "subscription_id": "0192f0c4-7d3e-7c4b-9a51-6f2d8e1b4a10",
+   "network": "mainnet",
+   "stream": "transactions",
+   "config_version": 1,
+   "from_cursor": "fixture-deposit_failed_sweep_and_nofunds_bounce-from",
+   "cursor": "fixture-deposit_failed_sweep_and_nofunds_bounce-to",
+   "range": {
+    "from_mc_seqno": 80146747,
+    "to_mc_seqno": 86282071,
+    "partial": false
+   },
+   "head_mc_seqno": 86282071,
+   "events": [
+    {
+     "id": "tx:mainnet:lykXi1KzOVb/J3QvcDlKs68HxcMi9hpCHIOFOksKkI8=",
+     "type": "transaction",
+     "mc_seqno": 80146747,
+     "matched_addresses": [
+      "0:CD8B215E23AF43159CBE835E02800BD1CAFDCED9632961AA7F34EBA583D85F56"
+     ],
+     "transaction": {
+      "account": "0:CD8B215E23AF43159CBE835E02800BD1CAFDCED9632961AA7F34EBA583D85F56",
+      "hash": "lykXi1KzOVb/J3QvcDlKs68HxcMi9hpCHIOFOksKkI8=",
+      "lt": "90638598000021",
+      "now": 1784248556,
+      "mc_block_seqno": 80146747,
+      "trace_id": "4wZRQW8SUuBkQ5JwOWGRo6C22fMWifAE94SHNFXJ8Xw=",
+      "prev_trans_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "prev_trans_lt": "0",
+      "orig_status": "nonexist",
+      "end_status": "uninit",
+      "total_fees": "0",
+      "total_fees_extra_currencies": {},
+      "description": {
+       "type": "ord",
+       "aborted": true,
+       "destroyed": false,
+       "credit_first": false,
+       "storage_ph": {
+        "storage_fees_collected": "0",
+        "status_change": "unchanged"
+       },
+       "credit_ph": {
+        "credit": "1000"
+       },
+       "compute_ph": {
+        "skipped": true,
+        "reason": "no_gas"
+       },
+       "bounce": {
+        "type": "nofunds",
+        "msg_size": {
+         "cells": "0",
+         "bits": "0"
+        },
+        "req_fwd_fees": "66667"
+       }
+      },
+      "block_ref": {
+       "workchain": 0,
+       "shard": "8000000000000000",
+       "seqno": 84854035
+      },
+      "in_msg": {
+       "hash": "hnAKWkV3MR3HZN/di76sBOGXjyDvV7I0Oz6MlqEkiQ0=",
+       "source": "0:D722C1E83870BB8E4F119985FAE2755D5D43F117916EE073C502C3ED475D4F91",
+       "destination": "0:CD8B215E23AF43159CBE835E02800BD1CAFDCED9632961AA7F34EBA583D85F56",
+       "value": "1000",
+       "value_extra_currencies": {},
+       "fwd_fee": "44446",
+       "ihr_fee": "0",
+       "extra_flags": "0",
+       "created_lt": "90638591000151",
+       "created_at": "1784248553",
+       "opcode": "0x00000000",
+       "decoded_opcode": null,
+       "ihr_disabled": true,
+       "bounce": true,
+       "bounced": false,
+       "import_fee": null,
+       "message_content": {
+        "hash": "oPeOCKP/GxoQQEkpSG2XoiNR0yZBkjh0SugFU/40Ig0=",
+        "body": "te6cckEBAQEAFQAAJgAAAABAbm9uZyBORlQgZ3JvdXDKiC6o",
+        "decoded": null
+       },
+       "init_state": null
+      },
+      "out_msgs": [],
+      "account_state_before": {
+       "hash": "kK7Illr6uxbrw8ubQI665xthjXh4i8gNCYQ1k8rJjaQ=",
+       "balance": null,
+       "extra_currencies": null,
+       "account_status": null,
+       "frozen_hash": null,
+       "data_hash": null,
+       "code_hash": null
+      },
+      "account_state_after": {
+       "hash": "fyyLgDGeRQ4bK2P/h78UVMP6Xf7SrHvseEICZOJheqo=",
+       "balance": "1000",
+       "extra_currencies": {},
+       "account_status": "uninit",
+       "frozen_hash": null,
+       "data_hash": null,
+       "code_hash": null
+      },
+      "emulated": false,
+      "finality": "finalized"
+     }
+    },
+    {
+     "id": "tx:mainnet:sK0yjlcPM9214281mbvCWHKuwsWDONqITrcPzbb6H3g=",
+     "type": "transaction",
+     "mc_seqno": 86282071,
+     "matched_addresses": [
+      "0:CD8B215E23AF43159CBE835E02800BD1CAFDCED9632961AA7F34EBA583D85F56"
+     ],
+     "transaction": {
+      "account": "0:CD8B215E23AF43159CBE835E02800BD1CAFDCED9632961AA7F34EBA583D85F56",
+      "hash": "sK0yjlcPM9214281mbvCWHKuwsWDONqITrcPzbb6H3g=",
+      "lt": "96950238000001",
+      "now": 1786800335,
+      "mc_block_seqno": 86282071,
+      "trace_id": "sK0yjlcPM9214281mbvCWHKuwsWDONqITrcPzbb6H3g=",
+      "prev_trans_hash": "AqGo69hZ60RCvlkkDU9pG+wKiae7yX4T+hLPD17nh3U=",
+      "prev_trans_lt": "96949320000003",
+      "orig_status": "uninit",
+      "end_status": "active",
+      "total_fees": "924068",
+      "total_fees_extra_currencies": {},
+      "description": {
+       "type": "ord",
+       "aborted": true,
+       "destroyed": false,
+       "credit_first": true,
+       "storage_ph": {
+        "storage_fees_collected": "1",
+        "status_change": "unchanged"
+       },
+       "compute_ph": {
+        "skipped": false,
+        "success": true,
+        "msg_state_used": false,
+        "account_activated": false,
+        "gas_fees": "220534",
+        "gas_used": "3308",
+        "gas_limit": "0",
+        "gas_credit": "10000",
+        "mode": 0,
+        "exit_code": 0,
+        "vm_steps": 68,
+        "vm_init_state_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "vm_final_state_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+       },
+       "action": {
+        "success": false,
+        "valid": true,
+        "no_funds": true,
+        "status_change": "unchanged",
+        "total_action_fees": "3332",
+        "result_code": 37,
+        "tot_actions": 1,
+        "spec_actions": 0,
+        "skipped_actions": 0,
+        "msgs_created": 0,
+        "action_list_hash": "kpUYiBeUCt/54Ah0iuILdUIUaNn86OcrfxQuKRPi/qQ=",
+        "tot_msg_size": {
+         "cells": "0",
+         "bits": "0"
+        }
+       }
+      },
+      "block_ref": {
+       "workchain": 0,
+       "shard": "C000000000000000",
+       "seqno": 90712229
+      },
+      "in_msg": {
+       "hash": "+Kh7ZOyLPZ7Kpn+QI5M2qJrVTSuzQX8pn+1aIDSiU7U=",
+       "source": null,
+       "destination": "0:CD8B215E23AF43159CBE835E02800BD1CAFDCED9632961AA7F34EBA583D85F56",
+       "value": null,
+       "value_extra_currencies": null,
+       "fwd_fee": null,
+       "ihr_fee": null,
+       "extra_flags": null,
+       "created_lt": null,
+       "created_at": null,
+       "opcode": "0xc9bff3ba",
+       "decoded_opcode": null,
+       "ihr_disabled": null,
+       "bounce": null,
+       "bounced": null,
+       "import_fee": "0",
+       "message_content": {
+        "hash": "1ZNcno5qnmjZLdSx+8ee5pi3oTwz27QUZ+vG/GyY9Yo=",
+        "body": "te6cckECBAEAAQoAAZzJv/O62tQ4umNejC/7f048/IvcCoA7qs4SuXCic8YfDIXVW/MavhlbrhwpZZgEhdqARL8DqSDyNZZflczCiswCKamjF/////8AAAAAAAEBAWhCAG49cgJQn9ACA8Vy4zZOyTRtSemLeRW9vJvJ/KTW29HAIBfXhAAAAAAAAAAAAAAAAAABAgGqD4p+pQAAAAAAAAAAMiVRCAHCd5O2CafzKP5egpoaCCiATmlWzwawacWpOhpZOZKwBwAzYshXiOvQxWcvoNeAoAL0cr9ztljKWGqfzTrpYPYX1YQH0QMAUAAAAABmNjk4MDg4My0zYmIxLTM3N2ItODk0My0zZjViYTVmYWZlMTLlaMe0",
+        "decoded": null
+       },
+       "init_state": {
+        "hash": "zYshXiOvQxWcvoNeAoAL0cr9ztljKWGqfzTrpYPYX1Y=",
+        "body": "te6cckECFgEAAwQAAgE0AQIBFP8A9KQT9LzyyAsDAFEAAAAAKamjFxoun14QwCaICi7PDg6AR9x4lG1rGDjNPE+Y2Z1GwBdqQAIBIAQFAgFIBgcE+PKDCNcYINMf0x/THwL4I7vyZO1E0NMf0x/T//QE0VFDuvKhUVG68qIF+QFUEGT5EPKj+AAkpMjLH1JAyx9SMMv/UhD0AMntVPgPAdMHIcAAn2xRkyDXSpbTB9QC+wDoMOAhwAHjACHAAuMAAcADkTDjDQOkyMsfEssfy/8SExQVAubQAdDTAyFxsJJfBOAi10nBIJJfBOAC0x8hghBwbHVnvSKCEGRzdHK9sJJfBeAD+kAwIPpEAcjKB8v/ydDtRNCBAUDXIfQEMFyBAQj0Cm+hMbOSXwfgBdM/yCWCEHBsdWe6kjgw4w0DghBkc3RyupJfBuMNCAkCASAKCwB4AfoA9AQw+CdvIjBQCqEhvvLgUIIQcGx1Z4MesXCAGFAEywUmzxZY+gIZ9ADLaRfLH1Jgyz8gyYBA+wAGAIpQBIEBCPRZMO1E0IEBQNcgyAHPFvQAye1UAXKwjiOCEGRzdHKDHrFwgBhQBcsFUAPPFiP6AhPLassfyz/JgED7AJJfA+ICASAMDQBZvSQrb2omhAgKBrkPoCGEcNQICEekk30pkQzmkD6f+YN4EoAbeBAUiYcVnzGEAgFYDg8AEbjJftRNDXCx+AA9sp37UTQgQFA1yH0BDACyMoHy//J0AGBAQj0Cm+hMYAIBIBARABmtznaiaEAga5Drhf/AABmvHfaiaEAQa5DrhY/AAG7SB/oA1NQi+QAFyMoHFcv/ydB3dIAYyMsFywIizxZQBfoCFMtrEszMyXP7AMhAFIEBCPRR8qcCAHCBAQjXGPoA0z/IVCBHgQEI9FHyp4IQbm90ZXB0gBjIywXLAlAGzxZQBPoCFMtqEssfyz/Jc/sAAgBsgQEI1xj6ANM/MFIkgQEI9Fnyp4IQZHN0cnB0gBjIywXLAlAFzxZQA/oCE8tqyx8Syz/Jc/sAAAr0AMntVNkQejw=",
+        "decoded": null
+       },
+       "hash_norm": "xZDWWm5yeOnwjdpCy7H8/WYEvj1cPVa+1U055rerlOY="
+      },
+      "out_msgs": [],
+      "account_state_before": {
+       "hash": "xBMCyfQTOoyFtm/b7G352x7CZGcYsUXEiVvUqvwTv9I=",
+       "balance": "49999988",
+       "extra_currencies": {},
+       "account_status": "uninit",
+       "frozen_hash": null,
+       "data_hash": null,
+       "code_hash": null
+      },
+      "account_state_after": {
+       "hash": "+wI0QEtl/7T74xg1gr442J828XK1CPDcuO4d2QPt+eg=",
+       "balance": "49075920",
+       "extra_currencies": {},
+       "account_status": "active",
+       "frozen_hash": null,
+       "data_hash": "FEOE5rjW1a4OZniUhgObVxtmBL2PiMUlgB6AFZgb/Do=",
+       "code_hash": "/rX/aCDi/w2Ug+fg1iyBfYRniftK5YDIeIZtlZ2r1cA="
+      },
+      "emulated": false,
+      "finality": "finalized"
+     }
+    }
+   ]
+  }
+ }
+}

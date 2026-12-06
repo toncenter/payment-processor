@@ -1,0 +1,196 @@
+{
+ "name": "deposit_transfer_not_to_hot",
+ "description": "a deposit sends its whole balance by an external message to an address that is not hot. The chain starts with this transaction (imported address).",
+ "hot": "0:E13BC9DB04D3F9947F2F414D0D0414402734AB67835834E2D49D0D2C9CC95803",
+ "cold": "0:83DFD552E63729B472FCBCC8C45EBCC6691702558B68EC7527E1BA403A0F31A8",
+ "wallets": [
+  {
+   "address": "0:211B704B236C08026C2A37B270A86FE80147F77B0A592EB2C7EA2CF30E59A16C",
+   "role": "deposit",
+   "user_id": "user-1",
+   "subwallet_id": 1,
+   "chain_from_first": true
+  },
+  {
+   "address": "0:E13BC9DB04D3F9947F2F414D0D0414402734AB67835834E2D49D0D2C9CC95803",
+   "role": "hot"
+  }
+ ],
+ "expect": {
+  "kinds": [
+   "anomaly"
+  ],
+  "payments": {},
+  "wallets": {
+   "0:211B704B236C08026C2A37B270A86FE80147F77B0A592EB2C7EA2CF30E59A16C": {
+    "last_lt": "47304216000001",
+    "deleted_lt": "47304216000001",
+    "verified_lt": "47304216000001",
+    "broken": false
+   }
+  }
+ },
+ "synthetic": false,
+ "source": "mainnet, toncenter v3 GET /api/v3/transactions?hash=, fetched 2026-11-10",
+ "batch": {
+  "type": "events.batch",
+  "timestamp": "2026-11-10T12:00:00Z",
+  "data": {
+   "subscription_id": "0192f0c4-7d3e-7c4b-9a51-6f2d8e1b4a10",
+   "network": "mainnet",
+   "stream": "transactions",
+   "config_version": 1,
+   "from_cursor": "fixture-deposit_transfer_not_to_hot-from",
+   "cursor": "fixture-deposit_transfer_not_to_hot-to",
+   "range": {
+    "from_mc_seqno": 38571811,
+    "to_mc_seqno": 38571811,
+    "partial": false
+   },
+   "head_mc_seqno": 38571811,
+   "events": [
+    {
+     "id": "tx:mainnet:qd+D1WFYR7KpvUuCVQaSVWXXhjCT16zDsxrOlo3B/4Q=",
+     "type": "transaction",
+     "mc_seqno": 38571811,
+     "matched_addresses": [
+      "0:211B704B236C08026C2A37B270A86FE80147F77B0A592EB2C7EA2CF30E59A16C"
+     ],
+     "transaction": {
+      "account": "0:211B704B236C08026C2A37B270A86FE80147F77B0A592EB2C7EA2CF30E59A16C",
+      "hash": "qd+D1WFYR7KpvUuCVQaSVWXXhjCT16zDsxrOlo3B/4Q=",
+      "lt": "47304216000001",
+      "now": 1719225108,
+      "mc_block_seqno": 38571811,
+      "trace_id": "qd+D1WFYR7KpvUuCVQaSVWXXhjCT16zDsxrOlo3B/4Q=",
+      "prev_trans_hash": "bu4gKEN8r0MkN/HK1VmXw6kcICV4g3dRuFYrtC5KWxo=",
+      "prev_trans_lt": "47304208000003",
+      "orig_status": "active",
+      "end_status": "nonexist",
+      "total_fees": "2234138",
+      "total_fees_extra_currencies": {},
+      "description": {
+       "type": "ord",
+       "aborted": false,
+       "destroyed": true,
+       "credit_first": true,
+       "storage_ph": {
+        "storage_fees_collected": "8",
+        "status_change": "unchanged"
+       },
+       "compute_ph": {
+        "skipped": false,
+        "success": true,
+        "msg_state_used": false,
+        "account_activated": false,
+        "gas_fees": "1323200",
+        "gas_used": "3308",
+        "gas_limit": "0",
+        "gas_credit": "10000",
+        "mode": 0,
+        "exit_code": 0,
+        "vm_steps": 68,
+        "vm_init_state_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "vm_final_state_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+       },
+       "action": {
+        "success": true,
+        "valid": true,
+        "no_funds": false,
+        "status_change": "deleted",
+        "total_fwd_fees": "568000",
+        "total_action_fees": "189330",
+        "result_code": 0,
+        "tot_actions": 1,
+        "spec_actions": 0,
+        "skipped_actions": 0,
+        "msgs_created": 1,
+        "action_list_hash": "/d2bSSyG8oZVhNFnE4SC3/grrPAgpSauBsTNJkoXigQ=",
+        "tot_msg_size": {
+         "cells": "2",
+         "bits": "1033"
+        }
+       }
+      },
+      "block_ref": {
+       "workchain": 0,
+       "shard": "4000000000000000",
+       "seqno": 44199396
+      },
+      "in_msg": {
+       "hash": "yaTPVJlk2Itbv80FV8xTPJ7stRDXFU47MUKs+KYQvsI=",
+       "source": null,
+       "destination": "0:211B704B236C08026C2A37B270A86FE80147F77B0A592EB2C7EA2CF30E59A16C",
+       "value": null,
+       "value_extra_currencies": null,
+       "fwd_fee": null,
+       "ihr_fee": null,
+       "extra_flags": null,
+       "created_lt": null,
+       "created_at": null,
+       "opcode": "0xa9c0c30c",
+       "decoded_opcode": null,
+       "ihr_disabled": null,
+       "bounce": null,
+       "bounced": null,
+       "import_fee": "0",
+       "message_content": {
+        "hash": "or+6DN0TdYiJJi1Q/K6ch5j/jRVf9AtavTiKs/X+wXU=",
+        "body": "te6cckEBAgEAqwABnKnAwwy2n6Oloc6Bq+35LNg8uuslRYrLyBhDa+ExLuWwJaUY+4CgqcQqz3rxU3m0tAhi0ajGD4STkqnx9HN6HgYpqaMXZnlLTAAAAAEAoAEAsEIAWGUBWDM5DNJTZvJEXEphY7j5RofleLzkcHnZWCZ970QAAAAAAAAAAAAAAAAAAAAAAABhNDlkM2E3Ni0xZjFiLTRlM2UtYjlmMS1hN2VkMGMyOTNjYzALMNZQ",
+        "decoded": null
+       },
+       "init_state": null,
+       "hash_norm": "hP6swwFJTuilq86EoaHWAcY4hYsUsWA3gzEooS6ctT8="
+      },
+      "out_msgs": [
+       {
+        "hash": "I99gS5Vl2n9uInB2lNAlFCryXVa9FNyIdTFkUSlfFQY=",
+        "source": "0:211B704B236C08026C2A37B270A86FE80147F77B0A592EB2C7EA2CF30E59A16C",
+        "destination": "0:B0CA02B0667219A4A6CDE488B894C2C771F28D0FCAF179C8E0F3B2B04CFBDE88",
+        "value": "55713639230",
+        "value_extra_currencies": {},
+        "fwd_fee": "378670",
+        "ihr_fee": "0",
+        "extra_flags": null,
+        "created_lt": "47304216000002",
+        "created_at": "1719225108",
+        "opcode": "0x00000000",
+        "decoded_opcode": null,
+        "ihr_disabled": true,
+        "bounce": false,
+        "bounced": false,
+        "import_fee": null,
+        "message_content": {
+         "hash": "SiJwlpTRXtQqess3crkp3veecAWebDDSy+xM0Ogh/CA=",
+         "body": "te6cckEBAQEAKgAAUAAAAABhNDlkM2E3Ni0xZjFiLTRlM2UtYjlmMS1hN2VkMGMyOTNjYzDuAVFN",
+         "decoded": null
+        },
+        "init_state": null
+       }
+      ],
+      "account_state_before": {
+       "hash": "N2XCBbNuHWy60QWWoPgX77PaX4fIyxoei55FY8wak8M=",
+       "balance": "55716252038",
+       "extra_currencies": {},
+       "account_status": "active",
+       "frozen_hash": null,
+       "data_hash": "kZyIAs2Ox4FqTCOk1Ui7f0ADRqMhi/pP5f9rGp/RxKY=",
+       "code_hash": "/rX/aCDi/w2Ug+fg1iyBfYRniftK5YDIeIZtlZ2r1cA="
+      },
+      "account_state_after": {
+       "hash": "kK7Illr6uxbrw8ubQI665xthjXh4i8gNCYQ1k8rJjaQ=",
+       "balance": null,
+       "extra_currencies": null,
+       "account_status": null,
+       "frozen_hash": null,
+       "data_hash": null,
+       "code_hash": null
+      },
+      "emulated": false,
+      "finality": "finalized"
+     }
+    }
+   ]
+  }
+ }
+}
